@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TableTrack · Manajer</title>
+<link rel="stylesheet" href="/css/tt.css">
+<style>
+.m-app { min-height: 100vh; display: flex; flex-direction: column; }
+.m-nav { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 4; }
+.m-nav button { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-input); background: var(--surface); color: var(--ink-2); font-weight: 700; }
+.m-nav button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.m-main { padding: 16px; display: flex; flex-direction: column; gap: 16px; max-width: 1400px; width: 100%; margin: 0 auto; }
+.m-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.m-two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.m-sec h2 { margin: 0 0 10px; font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.m-scroll { overflow-x: auto; }
+.sev-HIGH { color: #fff; background: var(--late); } .sev-MEDIUM { color: var(--prep-fg); background: var(--prep-bg); } .sev-LOW { color: var(--queued-fg); background: var(--queued-bg); }
+.m-grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+@media (max-width: 1000px) { .m-two { grid-template-columns: 1fr; } }
+tr.m-key td { background: var(--ready-bg, #e8f5ee); font-weight: 700; }
+@media print {
+  .topbar, .m-nav, .no-print, .toasts { display: none !important; }
+  body { background: #fff; }
+  .m-main { padding: 0; max-width: none; }
+  .panel, .kpi { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div id="app" class="m-app"><p class="empty">Memuat…</p></div>
+<script type="module" src="/js/manager.js"></script>
+</body>
+</html>

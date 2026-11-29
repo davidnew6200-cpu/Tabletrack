@@ -1,0 +1,95 @@
+{
+  "_comment": "Development / test configuration. Menu and prices are taken from the approved TableTrack 2.1 design (C2 Menu, C3 Detail). Service charge and tax are intentionally 0 and unconfigured: the restaurant manager must set the real rates in Manajer → Pengaturan. Staff PINs below are TEST VALUES for local development only; change every PIN (Manajer → Staf) before using the system with real staff.",
+  "restaurant": {
+    "name": "TableTrack Hotpot",
+    "timezone": "Asia/Jakarta",
+    "rounding_unit": 1,
+    "ack_target_sec": 120,
+    "pickup_target_sec": 180,
+    "delivery_target_sec": 180,
+    "delay_incident_sec": 180,
+    "cleaning_enabled": true,
+    "session_max_hours": 6
+  },
+  "floors": [
+    {
+      "key": "L1",
+      "name": "Lantai 1",
+      "zones": [
+        { "key": "A", "name": "Zona A", "tables": ["1", "2", "3", "4", "5", "6"] },
+        { "key": "B", "name": "Zona B", "tables": ["7", "8", "9", "10", "11", "12"] }
+      ]
+    }
+  ],
+  "stations": [
+    { "code": "KUAH", "name": "Kuah", "display_group": "DAPUR_PANAS", "ready_target_sec": 600 },
+    { "code": "DAGING", "name": "Daging & Seafood", "display_group": "DAPUR_PANAS", "ready_target_sec": 480 },
+    { "code": "GORENGAN", "name": "Gorengan", "display_group": "DAPUR_PANAS", "ready_target_sec": 540 },
+    { "code": "PELENGKAP", "name": "Pelengkap", "display_group": "BAR_PELENGKAP", "ready_target_sec": 300 },
+    { "code": "MINUMAN", "name": "Minuman", "display_group": "BAR_PELENGKAP", "ready_target_sec": 240 }
+  ],
+  "categories": ["Daging & Seafood", "Kuah", "Pelengkap", "Gorengan", "Minuman"],
+  "menu": [
+    {
+      "name": "Beef Slice", "category": "Daging & Seafood", "station": "DAGING", "base_price": 48000,
+      "description": "Irisan daging sapi untuk hotpot. Pilih ukuran porsi.", "tag": "Terlaris", "image": "beef-slice.jpg",
+      "groups": [
+        { "name": "Ukuran", "min": 1, "max": 1, "options": [
+          { "name": "Regular", "type": "NONE", "default": true },
+          { "name": "Large", "type": "PERCENT", "value": 5000 }
+        ] }
+      ]
+    },
+    {
+      "name": "Tom Yum Soup", "category": "Kuah", "station": "KUAH", "base_price": 38000,
+      "description": "Kuah asam pedas khas Thailand. Pilih tingkat pedas.", "tag": "Pedas", "image": "tom-yum-soup.jpg",
+      "groups": [
+        { "name": "Tingkat pedas", "min": 1, "max": 1, "options": [
+          { "name": "Tidak pedas", "type": "NONE" },
+          { "name": "Sedang", "type": "NONE", "default": true },
+          { "name": "Pedas", "type": "NONE" }
+        ] }
+      ]
+    },
+    {
+      "name": "Chicken Soup", "category": "Kuah", "station": "KUAH", "base_price": 32000,
+      "description": "Kuah kaldu ayam bening.", "image": "chicken-soup.jpg", "groups": []
+    },
+    {
+      "name": "Vegetable Platter", "category": "Pelengkap", "station": "PELENGKAP", "base_price": 28000,
+      "description": "Aneka sayuran segar untuk hotpot.", "image": "vegetable-platter.jpg", "groups": []
+    },
+    {
+      "name": "Shrimp Paste", "category": "Daging & Seafood", "station": "DAGING", "base_price": 18000,
+      "description": "Pasta udang untuk dicelup ke kuah.", "image": "shrimp-paste.jpg", "groups": []
+    },
+    {
+      "name": "Iced Tea", "category": "Minuman", "station": "MINUMAN", "base_price": 8000,
+      "description": "Teh manis dingin.", "image": "iced-tea.jpg",
+      "groups": [
+        { "name": "Gula", "min": 1, "max": 1, "options": [
+          { "name": "Normal", "type": "NONE", "default": true },
+          { "name": "Kurang manis", "type": "NONE" },
+          { "name": "Tanpa gula", "type": "NONE" }
+        ] }
+      ]
+    },
+    {
+      "name": "Mineral Water", "category": "Minuman", "station": "MINUMAN", "base_price": 6000,
+      "description": "Air mineral botol 600 ml.", "image": "mineral-water.jpg", "groups": []
+    }
+  ],
+  "staff": [
+    { "username": "owner", "display_name": "Pemilik", "role": "OWNER", "pin": "739104" },
+    { "username": "dina", "display_name": "Dina", "role": "MANAGER", "pin": "5281" },
+    { "username": "rudi", "display_name": "Rudi", "role": "WAITER", "pin": "6407", "zone": "A" },
+    { "username": "sari", "display_name": "Sari", "role": "WAITER", "pin": "3916", "zone": "B" },
+    { "username": "budi", "display_name": "Budi", "role": "COOK", "pin": "8053", "stations": "KUAH,DAGING,GORENGAN" },
+    { "username": "ayu", "display_name": "Ayu", "role": "COOK", "pin": "4729", "stations": "PELENGKAP,MINUMAN" },
+    { "username": "kasir", "display_name": "Kasir", "role": "CASHIER", "pin": "1648" }
+  ],
+  "kds_devices": [
+    { "name": "TV Dapur Panas", "display_group": "DAPUR_PANAS" },
+    { "name": "TV Bar & Pelengkap", "display_group": "BAR_PELENGKAP" }
+  ]
+}

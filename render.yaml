@@ -1,0 +1,19 @@
+# Render blueprint: one web service built from the Dockerfile, with a persistent disk for the database.
+# Persistent disks need a paid instance type on Render; check current pricing before deploying.
+# OWNER_PIN (6 digits) is asked for when the blueprint is applied and is never stored in this file.
+services:
+  - type: web
+    name: tabletrack
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: tabletrack-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: OWNER_PIN
+        sync: false
+      # Lets Wix sites show TableTrack pages inside them. Add your own domain here if the Wix site uses one.
+      - key: FRAME_ANCESTORS
+        value: https://*.wixsite.com https://*.wix.com https://*.wixstudio.com https://*.filesusr.com

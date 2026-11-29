@@ -1,0 +1,12 @@
+# Restaurant data never goes into the repository
+data/
+*.db
+*.db-wal
+*.db-shm
+# Local and generated files
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

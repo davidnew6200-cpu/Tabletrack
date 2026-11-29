@@ -1,0 +1,16 @@
+{
+  "name": "tabletrack",
+  "version": "2.1.0",
+  "private": true,
+  "description": "TableTrack restaurant operations: guest ordering, kitchen display and control, waiter pickup and delivery, manager operations.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "setup": "node scripts/seed.js --config config/restaurant.dev.json",
+    "demo": "node scripts/seed.js --config config/restaurant.dev.json --demo --db data/demo.db",
+    "start": "node server/index.js",
+    "start:demo": "node server/index.js --db data/demo.db",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.js\"",
+    "audit:controls": "node scripts/audit-controls.js"
+  }
+}
