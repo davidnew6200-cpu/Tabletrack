@@ -1,4 +1,4 @@
-# TableTrack 2.1
+# TableTrack 3.0
 
 Restaurant operations on one shared database: guest QR ordering, kitchen tablet and read-only kitchen TV,
 waiter pickup and verified delivery, manager operations, incidents, configuration and audit.
